@@ -37,7 +37,8 @@ import {
 
 import projectResume from "@/assets/project-resume.jpg";
 import projectNlp from "@/assets/project-nlp.jpg";
-import projectQr from "@/assets/project-qr.jpg";
+// TODO: Replace project-syncup.png with an actual SyncUp screenshot when available
+import projectSyncup from "@/assets/project-syncup.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,7 +71,7 @@ export const Route = createFileRoute("/")({
 const projects = [
   {
     id: "01",
-    name: "AI Resume & Career Analyzer",
+    name: "ResumeIQ — AI Career Analyzer",
     tagline: "Turn any resume into a personalized career roadmap.",
     problem:
       "Job seekers struggle to understand why their resumes underperform and where to improve next.",
@@ -83,11 +84,30 @@ const projects = [
       "Skill gap analysis",
       "Learning roadmap",
     ],
-    github: "https://github.com/Srivarun-04/ai_resume_optimizer",
-    demo: "#",
+    github: "https://github.com/Srivarun-04/ai_career_analyzer",
+    demo: "https://ai-resume-optimizer-o7tn.vercel.app/",
   },
   {
     id: "02",
+    name: "SyncUp — Real-Time Chat Application",
+    tagline: "Communicate instantly through a clean, responsive interface.",
+    problem:
+      "A modern full-stack real-time chat application that enables users to communicate instantly. Supports secure authentication, real-time messaging, user management, and a scalable backend architecture designed for seamless communication.",
+    image: projectSyncup,
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO", "JWT Auth", "Tailwind CSS"],
+    features: [
+      "Real-time messaging via Socket.IO",
+      "Secure JWT authentication",
+      "User login & registration",
+      "Responsive UI",
+      "Online user support",
+      "Modern chat interface",
+    ],
+    github: "https://github.com/Srivarun-04/syncup-chat-app",
+    demo: "#",
+  },
+  {
+    id: "03",
     name: "Next Word Prediction",
     tagline: "An N-gram language model that finishes your sentences.",
     problem:
@@ -101,23 +121,6 @@ const projects = [
       "Lightweight & explainable",
     ],
     github: "https://github.com/Srivarun-04/predictive-text-nlp-engine",
-    demo: "#",
-  },
-  {
-    id: "03",
-    name: "QR Code Generator",
-    tagline: "A focused, responsive tool for instant QR creation.",
-    problem:
-      "Most QR generators are cluttered with ads — this one is fast, customizable, and looks great.",
-    image: projectQr,
-    tech: ["React", "JavaScript", "CSS"],
-    features: [
-      "Multiple customization options",
-      "Responsive UI",
-      "Instant download",
-      "Modern interface",
-    ],
-    github: "#",
     demo: "#",
   },
 ];
@@ -495,17 +498,20 @@ function FeaturedProject() {
             {/* CTAs */}
             <motion.div variants={fadeUp} className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
               <a
-                href="#"
+                href="https://ai-resume-optimizer-o7tn.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View AI Career Analyzer live demo"
                 className="group flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-[var(--background)] shadow-lg transition-all hover:scale-105 w-full sm:w-auto min-h-[44px]"
               >
                 Live Demo
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="https://github.com/Srivarun-04/ai_resume_optimizer"
+                href="https://github.com/Srivarun-04/ai_career_analyzer"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="View AI Resume Analyzer source on GitHub"
+                aria-label="View AI Career Analyzer source on GitHub"
                 className="flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-foreground transition-all hover:bg-[var(--surface-2)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] w-full sm:w-auto min-h-[44px]"
               >
                 <Github className="h-4 w-4" />
@@ -783,16 +789,26 @@ function ProjectCard({
                 Coming Soon
               </span>
             )}
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.name} live demo`}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-[1.03] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] min-h-[44px] min-w-[44px] w-full sm:w-auto"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              Live Demo
-            </a>
+            {project.demo && project.demo !== "#" ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.name} live demo`}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-transform hover:scale-[1.03] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] min-h-[44px] min-w-[44px] w-full sm:w-auto"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Live Demo
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground/20 px-4 py-2 text-sm font-medium text-foreground/40 cursor-not-allowed min-h-[44px] min-w-[44px] w-full sm:w-auto select-none"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Coming Soon
+              </span>
+            )}
           </div>
         </div>
       </div>
